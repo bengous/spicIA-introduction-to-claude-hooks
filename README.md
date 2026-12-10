@@ -82,6 +82,12 @@ Ce qui marche et ce qui ne marche pas :
 
 ![Une image ne se filtre pas : on la masque à la main](docs/visuels/6-page-image.png)
 
+La page en seize secondes, sur une capture fictive (cliquer pour la version [MP4](docs/demo-garde-images.mp4)) :
+
+[![La page de masquage : trois rectangles noirs, puis l'image que Claude reçoit](docs/demo-garde-images.gif)](docs/demo-garde-images.mp4)
+
+Le curseur rouge et la légende sont ajoutés pour le film ; les gestes sont joués par un robot.
+
 Le dossier [garde-images/](garde-images/) contient ce garde, code compris. Avant qu'une image parte vers le modèle, une page locale l'affiche : tu traces des rectangles sur ce qui ne doit pas partir, puis tu choisis entre masquer et envoyer, envoyer telle quelle, ou annuler. Les rectangles sont noirs et opaques, pas floutés : un flou sur du texte se défait. L'image envoyée est un PNG réencodé depuis le canevas, sans les pixels cachés ni les métadonnées de l'original.
 
 Deux chemins, deux hooks :
