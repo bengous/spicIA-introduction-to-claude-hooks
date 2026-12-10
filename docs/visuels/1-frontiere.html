@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="taille" content="1200x720">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --l: 1200px; --h: 720px; }
+  svg text { fill: var(--encre); font-family: "Instrument Sans", sans-serif; }
+  .t-zone { font-size: 19px; font-weight: 700; }
+  .t-sous { font-size: 15px; fill: var(--gris); }
+  .t-boite { font-size: 16px; font-weight: 600; }
+  .t-mono { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+  .t-hook { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 600; fill: var(--blanc); }
+  .t-arret { font-size: 14px; font-weight: 600; fill: var(--encre); }
+  .fleche { stroke: var(--encre); stroke-width: 2; fill: none; marker-end: url(#pointe); }
+  .boite { fill: var(--blanc); stroke: var(--trait); stroke-width: 1.5; }
+  .hook { fill: var(--encre); }
+  .note { color: var(--gris); font-size: 16px; max-width: 80ch; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Le modèle est loin, tout le reste tourne sur ton poste</h1>
+    <p class="chapeau">Claude Code exécute les outils, lit les fichiers et garde la conversation en local. Seule l'inférence part chez Anthropic. Les hooks s'intercalent du côté local, avant que la donnée ne traverse.</p>
+  </header>
+
+  <svg viewBox="0 0 1088 470" width="100%" role="img" aria-label="Trois chemins par lesquels une donnée quitte le poste, chacun avec son hook">
+    <defs>
+      <marker id="pointe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#14233a"/>
+      </marker>
+    </defs>
+
+    <rect x="0" y="0" width="770" height="470" rx="14" fill="#dfe6ec"/>
+    <text x="24" y="38" class="t-zone">Ton poste</text>
+    <text x="24" y="60" class="t-sous">Claude Code, les outils, les fichiers, le transcript .jsonl</text>
+
+    <line x1="805" y1="0" x2="805" y2="470" stroke="#14233a" stroke-width="2.5" stroke-dasharray="12 9"/>
+    <text x="0" y="0" class="t-sous" transform="translate(828 345) rotate(-90)">frontière</text>
+
+    <rect x="846" y="0" width="242" height="470" rx="14" fill="#fbfcfd" stroke="#a9b6c4" stroke-width="1.5"/>
+    <text x="866" y="38" class="t-zone">Anthropic</text>
+    <text x="866" y="60" class="t-sous">serveurs aux États-Unis</text>
+    <rect x="872" y="110" width="190" height="290" rx="10" fill="#14233a"/>
+    <text x="890" y="146" class="t-boite" style="fill:#fbfcfd">Le modèle</text>
+    <text x="890" y="172" class="t-sous" style="fill:#c9d3de">génère du texte</text>
+    <text x="890" y="194" class="t-sous" style="fill:#c9d3de">et des appels d'outils,</text>
+    <text x="890" y="216" class="t-sous" style="fill:#c9d3de">jamais exécutés là-bas</text>
+
+    <!-- 1. ton message -->
+    <rect x="24" y="96" width="200" height="74" rx="8" class="boite"/>
+    <text x="40" y="124" class="t-boite">Ton message</text>
+    <text x="40" y="152" class="t-mono">Mon IBAN est</text>
+    <rect x="148" y="141" width="62" height="14" fill="#000" rx="1"/>
+    <line x1="224" y1="133" x2="452" y2="133" class="fleche"/>
+    <rect x="460" y="112" width="210" height="42" rx="21" class="hook"/>
+    <text x="482" y="139" class="t-hook">UserPromptSubmit</text>
+    <text x="474" y="178" class="t-arret">code 2 : message bloqué</text>
+    <line x1="670" y1="133" x2="866" y2="133" class="fleche"/>
+
+    <!-- 2. le modele demande un outil -->
+    <line x1="872" y1="262" x2="680" y2="262" class="fleche"/>
+    <text x="790" y="232" class="t-mono" text-anchor="end">Read clients.csv</text>
+    <rect x="460" y="241" width="210" height="42" rx="21" class="hook"/>
+    <text x="510" y="268" class="t-hook">PreToolUse</text>
+    <text x="474" y="307" class="t-arret">code 2 : outil refusé</text>
+    <line x1="460" y1="262" x2="232" y2="262" class="fleche"/>
+    <rect x="24" y="226" width="200" height="74" rx="8" class="boite"/>
+    <text x="40" y="254" class="t-boite">Outil local</text>
+    <text x="40" y="282" class="t-mono">Read, Bash, MCP…</text>
+
+    <!-- 3. le resultat repart -->
+    <rect x="24" y="356" width="200" height="74" rx="8" class="boite"/>
+    <text x="40" y="384" class="t-boite">Résultat de l'outil</text>
+    <text x="40" y="412" class="t-mono">nom;iban;email…</text>
+    <line x1="224" y1="393" x2="452" y2="393" class="fleche"/>
+    <rect x="460" y="372" width="210" height="42" rx="21" class="hook"/>
+    <text x="504" y="399" class="t-hook">PostToolUse</text>
+    <text x="474" y="438" class="t-sous">dernière chance, en aval</text>
+    <line x1="670" y1="393" x2="866" y2="393" class="fleche"/>
+  </svg>
+
+  <p class="note">Il n'existe pas de hook unique sur « tout ce qui part ». Chaque chemin a le sien : on les couvre un par un, de préférence en amont.</p>
+</body>
+</html>

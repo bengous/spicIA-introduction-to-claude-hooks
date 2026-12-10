@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=block");
+
+:root {
+  --papier: #eef2f5;
+  --zone: #dfe6ec;
+  --encre: #14233a;
+  --gris: #6b7c90;
+  --trait: #a9b6c4;
+  --fuite: #d52b1e;
+  --passe: #2f7d57;
+  --caviar: #000;
+  --blanc: #fbfcfd;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  width: var(--l);
+  height: var(--h);
+  background: var(--papier);
+  color: var(--encre);
+  font: 400 17px/1.45 "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding: 44px 56px; display: flex; flex-direction: column; gap: 28px; }
+
+h1 { font-size: 34px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.chapeau { color: var(--gris); font-size: 18px; max-width: 70ch; margin-top: 8px; }
+
+code, .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.86em; }
+
+.caviar {
+  display: inline-block;
+  background: var(--caviar);
+  height: 0.95em;
+  vertical-align: -0.1em;
+  border-radius: 1px;
+}
+
+.fuite { color: var(--fuite); }
+.passe { color: var(--passe); }
+
+.tampon {
+  display: inline-block;
+  padding: 3px 10px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.pastille {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--encre);
+  color: var(--blanc);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+

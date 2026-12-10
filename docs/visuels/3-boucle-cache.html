@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="taille" content="1200x660">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --l: 1200px; --h: 660px; }
+  .boucle { display: flex; align-items: center; gap: 18px; font-size: 16px; }
+  .noeud { padding: 12px 18px; border-radius: 10px; background: var(--blanc); border: 1.5px solid var(--trait); font-weight: 600; }
+  .noeud.modele { background: var(--encre); color: var(--blanc); border-color: var(--encre); }
+  .va { display: flex; flex-direction: column; align-items: center; color: var(--gris); font-size: 14px; }
+  .va svg { width: 170px; height: 14px; }
+
+  .requetes { display: flex; flex-direction: column; gap: 14px; }
+  .requete { display: grid; grid-template-columns: 200px 1fr; align-items: center; gap: 18px; }
+  .requete .nom { font-size: 16px; }
+  .requete .nom small { display: block; color: var(--gris); font-size: 14px; }
+  .barre { display: flex; height: 44px; gap: 3px; }
+  .seg {
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-family: "JetBrains Mono", monospace; border-radius: 4px;
+    color: var(--blanc); background: var(--encre); white-space: nowrap; overflow: hidden;
+  }
+  .seg.cache {
+    color: var(--encre);
+    background: repeating-linear-gradient(135deg, var(--zone) 0 7px, #cdd7e1 7px 14px);
+  }
+  .legende { display: flex; gap: 34px; font-size: 15px; color: var(--gris); padding-left: 218px; }
+  .legende span::before {
+    content: ""; display: inline-block; width: 26px; height: 14px; border-radius: 3px;
+    margin-right: 8px; vertical-align: -2px; background: var(--encre);
+  }
+  .legende .l-cache::before { background: repeating-linear-gradient(135deg, var(--zone) 0 5px, #cdd7e1 5px 10px); }
+  .note { color: var(--gris); font-size: 15px; padding-left: 218px; max-width: 95ch; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Chaque aller-retour renvoie toute la conversation</h1>
+    <p class="chapeau">Le modèle n'exécute rien : il écrit un appel d'outil, ton poste l'exécute et renvoie le résultat. La session est un transcript <code>.jsonl</code> local, renvoyé en entier à chaque requête. Le cache évite de repayer ce qui a déjà été vu.</p>
+  </header>
+
+  <div class="boucle">
+    <span class="noeud modele">Le modèle</span>
+    <span class="va">appel d'outil, en tokens<svg viewBox="0 0 170 14"><path d="M2 7 H160 M152 1 L164 7 L152 13" stroke="#14233a" stroke-width="2" fill="none"/></svg></span>
+    <span class="noeud">Ton poste exécute <code>Read</code>, <code>Bash</code>…</span>
+    <span class="va">résultat + tout le transcript<svg viewBox="0 0 170 14"><path d="M2 7 H160 M152 1 L164 7 L152 13" stroke="#14233a" stroke-width="2" fill="none"/></svg></span>
+    <span class="noeud modele">Le modèle</span>
+  </div>
+
+  <div class="requetes">
+    <div class="requete">
+      <span class="nom">Requête 1<small>ton premier message</small></span>
+      <div class="barre"><span class="seg" style="width:270px">système + définitions d'outils</span><span class="seg" style="width:70px">message</span></div>
+    </div>
+    <div class="requete">
+      <span class="nom">Requête 2<small>après un <code>Read</code></small></span>
+      <div class="barre"><span class="seg cache" style="width:270px">système + définitions d'outils</span><span class="seg cache" style="width:70px">message</span><span class="seg" style="width:60px">appel</span><span class="seg" style="width:120px">résultat</span></div>
+    </div>
+    <div class="requete">
+      <span class="nom">Requête 3<small>après un <code>Bash</code></small></span>
+      <div class="barre"><span class="seg cache" style="width:270px">système + définitions d'outils</span><span class="seg cache" style="width:70px">message</span><span class="seg cache" style="width:60px">appel</span><span class="seg cache" style="width:120px">résultat</span><span class="seg" style="width:60px">appel</span><span class="seg" style="width:120px">résultat</span></div>
+    </div>
+    <div class="requete">
+      <span class="nom">Requête 4<small>tu changes de modèle</small></span>
+      <div class="barre"><span class="seg" style="width:270px">système + définitions d'outils</span><span class="seg" style="width:70px">message</span><span class="seg" style="width:60px">appel</span><span class="seg" style="width:120px">résultat</span><span class="seg" style="width:60px">appel</span><span class="seg" style="width:120px">résultat</span><span class="seg" style="width:70px">message</span></div>
+    </div>
+  </div>
+
+  <div class="legende">
+    <span>envoyé et facturé au tarif d'entrée</span>
+    <span class="l-cache">relu depuis le cache : de 2,5 à 10 % du tarif d'entrée selon le modèle</span>
+  </div>
+  <p class="note">Le cache dure 5 minutes par défaut, ou une heure sur demande. Il appartient à un modèle : en changer reconstruit tout, d'où l'avertissement de Claude Code.</p>
+</body>
+</html>

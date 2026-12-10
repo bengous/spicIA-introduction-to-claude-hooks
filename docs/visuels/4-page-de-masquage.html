@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="taille" content="1200x690">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --l: 1200px; --h: 690px; }
+  main { display: grid; grid-template-columns: 400px 1fr; gap: 44px; align-items: start; }
+  ol { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 22px; counter-reset: etape; }
+  li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; counter-increment: etape; }
+  li::before { content: counter(etape); font-size: 24px; font-weight: 700; color: var(--trait); line-height: 1.1; }
+  li strong { display: block; font-weight: 600; }
+  li span { color: var(--gris); font-size: 16px; }
+
+  .fenetre { border-radius: 12px; background: var(--blanc); border: 1.5px solid var(--trait); overflow: hidden; }
+  .barre-nav { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--zone); font-size: 14px; color: var(--gris); }
+  .barre-nav i { width: 11px; height: 11px; border-radius: 50%; background: var(--trait); }
+  .adresse { margin-left: 8px; padding: 3px 12px; border-radius: 6px; background: var(--blanc); font-family: "JetBrains Mono", monospace; font-size: 13px; }
+  .page { padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+  .page h2 { font-size: 20px; font-weight: 700; }
+  .message { font-size: 17px; line-height: 2; padding: 14px 18px; border-radius: 8px; background: var(--papier); }
+  .detection { padding: 2px 6px; border-radius: 4px; outline: 2px solid var(--fuite); outline-offset: -2px; font-family: "JetBrains Mono", monospace; font-size: 15px; }
+  .choix { display: grid; grid-template-columns: 1fr auto; gap: 10px 18px; font-size: 15px; align-items: center; }
+  .choix .type { font-weight: 600; }
+  .bascule { display: inline-flex; border: 1.5px solid var(--trait); border-radius: 6px; overflow: hidden; font-size: 14px; }
+  .bascule b, .bascule em { padding: 3px 12px; font-style: normal; }
+  .bascule b { background: var(--encre); color: var(--blanc); font-weight: 600; }
+  .bouton { align-self: start; padding: 10px 20px; border-radius: 8px; background: var(--encre); color: var(--blanc); font-weight: 600; }
+  .resultat { font-size: 16px; }
+  .resultat code { display: block; margin-top: 6px; padding: 10px 14px; border-radius: 8px; background: var(--zone); color: var(--passe); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Plutôt que bloquer, montrer et laisser choisir</h1>
+    <p class="chapeau">La version avancée retient le message et ouvre une page locale. Tu vois ce qui a été détecté, tu décides donnée par donnée. L'original ne part pas tant que tu n'as pas choisi.</p>
+  </header>
+
+  <main>
+    <ol>
+      <li><div><strong>Tu envoies ton message</strong><span>Le hook UserPromptSubmit le passe aux détecteurs : e-mail, IBAN, AVS, numéro de sécurité sociale.</span></div></li>
+      <li><div><strong>Le message est retenu</strong><span>Un petit serveur Bun ouvre la page sur ton poste, en localhost.</span></div></li>
+      <li><div><strong>Tu choisis</strong><span>Masquer, garder pour cette fois, ou mettre en liste blanche un faux positif.</span></div></li>
+      <li><div><strong>Tu colles la version masquée</strong><span>Elle est dans le presse-papiers : Ctrl+V puis Entrée. Chaque donnée devient un jeton stable pour toute la session.</span></div></li>
+    </ol>
+
+    <div class="fenetre">
+      <div class="barre-nav"><i></i><i></i><i></i><span class="adresse">http://localhost</span></div>
+      <div class="page">
+        <h2>2 données détectées dans ton message</h2>
+        <p class="message">Relance le client à <span class="detection">alice@exemple.ch</span> pour le virement sur <span class="detection">CH56 0483 5012 3456 7800 9</span>.</p>
+        <div class="choix">
+          <span><span class="type">E-mail</span> alice@exemple.ch</span>
+          <span class="bascule"><b>masquer</b><em>garder</em><em>liste blanche</em></span>
+          <span><span class="type">IBAN</span> CH56 0483 5012 3456 7800 9</span>
+          <span class="bascule"><b>masquer</b><em>garder</em><em>liste blanche</em></span>
+        </div>
+        <span class="bouton">Masquer 2 et copier</span>
+        <div class="resultat">Ce qui part après Ctrl+V :
+          <code>Relance le client à {{EMAIL_1}} pour le virement sur {{IBAN_1}}.</code>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

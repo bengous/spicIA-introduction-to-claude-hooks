@@ -1,0 +1,5 @@
+.claude/settings.json
+.claude/settings.local.json
+*.tmp
+node_modules/
+.claude/launch.json

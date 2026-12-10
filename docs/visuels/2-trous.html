@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="taille" content="1200x710">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --l: 1200px; --h: 710px; }
+  .grille {
+    display: grid;
+    grid-template-columns: 44px 1.25fr 1fr 1.15fr 120px;
+    column-gap: 22px;
+    align-items: center;
+  }
+  .entetes { color: var(--gris); font-size: 15px; padding: 0 18px; }
+  .ligne { padding: 18px; border-radius: 10px; }
+  .ligne:nth-child(odd) { background: var(--zone); }
+  .num { font-size: 30px; font-weight: 700; color: var(--trait); }
+  .quoi strong { display: block; font-weight: 600; }
+  .quoi code { display: inline-block; margin-top: 6px; }
+  .sans { color: var(--fuite); font-size: 16px; }
+  .sans b { display: block; font-weight: 700; }
+  .ajout { font-size: 16px; }
+  .ajout .pastille { margin-bottom: 6px; }
+  .lignes { display: flex; flex-direction: column; gap: 6px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>On voit un trou, on le rebouche</h1>
+    <p class="chapeau">Le scénario de la démo, dans l'ordre. Chaque protection posée en révèle une autre à poser.</p>
+  </header>
+
+  <div class="grille entetes">
+    <span></span><span>Ce qui se passe</span><span>Sans protection</span><span>Ce qu'on ajoute</span><span>Résultat</span>
+  </div>
+
+  <div class="lignes">
+    <div class="grille ligne">
+      <span class="num">1</span>
+      <div class="quoi"><strong>Tu colles un IBAN dans ton message</strong><code>Mon IBAN est <span class="caviar" style="width:7em"></span>, répète-le.</code></div>
+      <div class="sans"><b>Fuite</b>Le message part tel quel chez Anthropic.</div>
+      <div class="ajout"><span class="pastille">UserPromptSubmit</span><br>un script Bun qui cherche un IBAN suisse et sort avec le code 2</div>
+      <span class="tampon">Bloqué</span>
+    </div>
+
+    <div class="grille ligne">
+      <span class="num">2</span>
+      <div class="quoi"><strong>L'agent lit le fichier de lui-même</strong><code>Read clients.csv</code></div>
+      <div class="sans"><b>Fuite</b>Le hook du message ne voit pas ce que l'agent lit.</div>
+      <div class="ajout"><span class="pastille">PreToolUse</span> sur <code>Read</code><br>le même script, qui lit le fichier visé avant l'outil</div>
+      <span class="tampon">Bloqué</span>
+    </div>
+
+    <div class="grille ligne">
+      <span class="num">3</span>
+      <div class="quoi"><strong>L'agent contourne par le shell</strong><code>cat clients.csv</code></div>
+      <div class="sans"><b>Fuite</b>Read est gardé, Bash ne l'est pas.</div>
+      <div class="ajout"><span class="pastille">PreToolUse</span> sur <code>Bash</code><br>le script repère les fichiers cités dans la commande</div>
+      <span class="tampon">Bloqué</span>
+    </div>
+
+    <div class="grille ligne">
+      <span class="num">4</span>
+      <div class="quoi"><strong>Le script du hook plante</strong><code>bloque-iban.ts.casse</code></div>
+      <div class="sans"><b>Fuite</b>Par défaut, un hook en échec laisse passer.</div>
+      <div class="ajout"><span class="pastille">"onFailure": "block"</span><br>un hook qui échoue bloque au lieu de s'effacer</div>
+      <span class="tampon">Bloqué</span>
+    </div>
+  </div>
+</body>
+</html>

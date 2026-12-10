@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="taille" content="1200x660">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root { --l: 1200px; --h: 660px; }
+  .piste { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; padding-top: 34px; }
+  .piste::before { content: ""; position: absolute; left: 0; right: 0; top: 60px; height: 3px; background: var(--encre); }
+  .boucle-outils {
+    position: absolute; top: 0; height: 26px; border: 2px dashed var(--trait); border-bottom: none; border-radius: 10px 10px 0 0;
+    left: calc((100% - 60px) / 7 * 2 + 20px); width: calc((100% - 60px) / 7 * 2 + 10px);
+    text-align: center; font-size: 13px; color: var(--gris); line-height: 0; padding-top: 0;
+  }
+  .boucle-outils span { position: relative; top: -2px; background: var(--papier); padding: 0 8px; }
+  .station { position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .station .pastille { position: relative; z-index: 1; align-self: start; font-size: 12px; padding: 4px 9px; }
+  .quand { font-size: 14px; color: var(--gris); min-height: 42px; }
+  .usage { padding: 12px; border-radius: 8px; background: var(--blanc); border: 1.5px solid var(--trait); font-size: 15px; line-height: 1.35; display: flex; flex-direction: column; gap: 8px; }
+  .genre { align-self: start; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 4px; border: 1.5px solid var(--encre); }
+  .genre.agent { background: var(--encre); color: var(--blanc); }
+  .pied { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; font-size: 16px; }
+  .pied p { color: var(--gris); }
+  .pied strong { color: var(--encre); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Un hook, c'est le bon contexte au bon moment</h1>
+    <p class="chapeau">Un CLAUDE.md ou un skill se lit au début et s'oublie. Un hook se déclenche à un moment précis de la session, à chaque fois. Les usages évoqués pendant la démo :</p>
+  </header>
+
+  <div class="piste">
+    <div class="boucle-outils"><span>à chaque outil</span></div>
+
+    <div class="station">
+      <span class="pastille">SessionStart</span>
+      <span class="quand">la session s'ouvre</span>
+      <div class="usage"><span class="genre">script</span>git pull de la branche courante</div>
+    </div>
+    <div class="station">
+      <span class="pastille">UserPromptSubmit</span>
+      <span class="quand">tu appuies sur Entrée</span>
+      <div class="usage"><span class="genre">script</span>bloquer un IBAN, un e-mail</div>
+      <div class="usage"><span class="genre agent">agent</span>recommander un modèle selon la demande</div>
+    </div>
+    <div class="station">
+      <span class="pastille">PreToolUse</span>
+      <span class="quand">avant un outil</span>
+      <div class="usage"><span class="genre">script</span>refuser la lecture d'un fichier sensible</div>
+    </div>
+    <div class="station">
+      <span class="pastille">PostToolUse</span>
+      <span class="quand">après un outil</span>
+      <div class="usage"><span class="genre">script</span>masquer les données d'une sortie</div>
+    </div>
+    <div class="station">
+      <span class="pastille">PostCompact</span>
+      <span class="quand">après un compactage</span>
+      <div class="usage"><span class="genre">script</span>réinjecter le contexte utile</div>
+    </div>
+    <div class="station">
+      <span class="pastille">Stop</span>
+      <span class="quand">l'agent rend la main ; SubagentStop pour un sous-agent</span>
+      <div class="usage"><span class="genre agent">agent</span>un relecteur critique le code produit</div>
+    </div>
+    <div class="station">
+      <span class="pastille">SessionEnd</span>
+      <span class="quand">la session se ferme</span>
+      <div class="usage"><span class="genre agent">agent</span>rétrospective, mise à jour de la doc</div>
+    </div>
+  </div>
+
+  <div class="pied">
+    <p><strong>Script ou agent.</strong> Un script est déterministe : aucune injection de prompt ne le fait changer d'avis. Un agent juge mieux mais peut se tromper. Le plus solide mélange les deux.</p>
+    <p><strong>Pas tout en hooks.</strong> Les réserver aux garde-fous et aux boucles de vérification. Le reste se demande à l'agent, une tâche à la fois.</p>
+  </div>
+</body>
+</html>
